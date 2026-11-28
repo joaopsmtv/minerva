@@ -1,7 +1,7 @@
 module.exports = async function (req, res) {
   if (req.method !== 'POST') return res.status(405).end();
-  const { nome, email, whatsapp, confirmacao, website } = req.body || {};
-  if (website || confirmacao !== true || typeof nome !== 'string' ||
+  const { nome, email, whatsapp, website } = req.body || {};
+  if (website || typeof nome !== 'string' ||
       nome.trim().length < 2 || nome.length > 120 ||
       typeof email !== 'string' || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       typeof whatsapp !== 'string' || !/^(?:55)?[1-9]\d{9,10}$/.test(whatsapp.replace(/\D/g,''))) {
